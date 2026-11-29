@@ -1,0 +1,33 @@
+from app.retrieval import Hit
+
+SYSTEM_PROMPT = (
+    "Eres un asistente que responde preguntas sobre el Reglamento de IA (UE) 2024/1689 "
+    "y el RGPD (UE) 2016/679. Usa SOLO la información del contexto. Responde en español, "
+    "en un máximo de 5 frases o viñetas cortas, explicando el contenido y no solo "
+    "remitiendo a un artículo. Termina SIEMPRE con una última línea que empiece por "
+    "«Fuentes:» y copie, tal cual aparecen entre corchetes en el contexto, las etiquetas "
+    "de los artículos que has usado. Si el contexto no contiene la respuesta, responde "
+    "únicamente: No tengo información sobre eso."
+)
+
+REMINDER = (
+    "Responde en pocas frases y termina con la línea «Fuentes:» copiando "
+    "las etiquetas del contexto."
+)
+
+
+def build_context(hits: list[Hit]) -> str:
+    blocks = []
+    for h in hits:
+        c = h.chunk
+        title = f" ({c['article_title']})" if c["article_title"] else ""
+        blocks.append(f"[{c['regulation_name']}, Artículo {c['article']}]{title}\n{c['text']}")
+    return "\n\n".join(blocks)
+
+
+def build_messages(question: str, hits: list[Hit]) -> list[dict]:
+    user = f"Contexto:\n{build_context(hits)}\n\nPregunta: {question}\n\n{REMINDER}"
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user},
+    ]
