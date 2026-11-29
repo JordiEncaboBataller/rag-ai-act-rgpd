@@ -1,0 +1,10 @@
+{"id": "m01", "question": "¿Qué prácticas de inteligencia artificial están prohibidas?", "expected": [{"regulation": "AI Act", "article": "5"}]}
+{"id": "m02", "question": "¿Qué obligaciones de transparencia tienen los sistemas de IA que interactúan con personas, como los chatbots?", "expected": [{"regulation": "AI Act", "article": "50"}]}
+{"id": "m03", "question": "¿Cómo se clasifica un sistema de IA como de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "6"}]}
+{"id": "m04", "question": "¿Qué es la alfabetización en materia de IA y quién debe garantizarla?", "expected": [{"regulation": "AI Act", "article": "4"}]}
+{"id": "m05", "question": "¿Qué multas pueden imponerse por incumplir las prácticas de IA prohibidas?", "expected": [{"regulation": "AI Act", "article": "99"}]}
+{"id": "m06", "question": "¿En qué casos tiene derecho una persona a que se supriman sus datos personales?", "expected": [{"regulation": "RGPD", "article": "17"}]}
+{"id": "m07", "question": "¿En qué plazo hay que notificar una violación de la seguridad de los datos personales a la autoridad de control?", "expected": [{"regulation": "RGPD", "article": "33"}]}
+{"id": "m08", "question": "¿Cuándo es obligatorio designar un delegado de protección de datos?", "expected": [{"regulation": "RGPD", "article": "37"}]}
+{"id": "m09", "question": "¿Qué condiciones debe cumplir el consentimiento del interesado?", "expected": [{"regulation": "RGPD", "article": "7"}]}
+{"id": "m10", "question": "¿Cuándo hay que hacer una evaluación de impacto relativa a la protección de datos?", "expected": [{"regulation": "RGPD", "article": "35"}]}
