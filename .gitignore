@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Textos oficiales e índice: se regeneran con los scripts
+data/raw/*
+data/index/
+!data/raw/manifest.json
