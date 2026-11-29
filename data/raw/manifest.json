@@ -1,0 +1,24 @@
+{
+  "ai-act": {
+    "regulation": "Reglamento (UE) 2024/1689",
+    "celex": "32024R1689",
+    "language": "ES",
+    "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32024R1689",
+    "file": "ai-act_es.html",
+    "sha256": "9647c66718e46ea15c2016947a44661576aaa76ffba826648c30a4772d168b18",
+    "bytes": 1370815,
+    "retrieved_at": "2026-11-29",
+    "source": "manual"
+  },
+  "rgpd": {
+    "regulation": "Reglamento (UE) 2016/679",
+    "celex": "32016R0679",
+    "language": "ES",
+    "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:32016R0679",
+    "file": "rgpd_es.html",
+    "sha256": "5a8240c414821439817f7753083f0b1f14fbaaa34240cd06347f2e2af1c20989",
+    "bytes": 833511,
+    "retrieved_at": "2026-11-29",
+    "source": "manual"
+  }
+}
