@@ -6,7 +6,7 @@ citando reglamento y artículo. Todo el stack es gratuito y local.
 Corpus: artículos y anexos de ambos reglamentos, en español, versión fijada en
 `data/raw/manifest.json`. No incluye los considerandos.
 
-> Estado: fase 1 completada (RAG básico). Medición base (2026-11-30): artículo correcto recuperado en 9/10 preguntas manuales y citado en 9/10; latencia media ≈21 s en CPU. Fallos conocidos en `docs/failure-analysis.md`. Las respuestas son informativas y no constituyen asesoramiento jurídico.
+> Estado: fase 1 completada (RAG básico). Medición base (2026-11-30): artículo o anexo correcto recuperado y citado en 10/11 preguntas manuales. Es una prueba de humo: «citado» solo comprueba el número, y revisando las respuestas a mano, 3 tienen errores de contenido (m03, m05, m08). Latencia media ≈22 s en CPU. Detalle en `docs/fase1-medicion-base.md` y fallos conocidos en `docs/failure-analysis.md`. Las respuestas son informativas y no constituyen asesoramiento jurídico.
 
 ## Arranque
 

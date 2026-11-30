@@ -8,3 +8,4 @@
 {"id": "m08", "question": "¿Cuándo es obligatorio designar un delegado de protección de datos?", "expected": [{"regulation": "RGPD", "article": "37"}]}
 {"id": "m09", "question": "¿Qué condiciones debe cumplir el consentimiento del interesado?", "expected": [{"regulation": "RGPD", "article": "7"}]}
 {"id": "m10", "question": "¿Cuándo hay que hacer una evaluación de impacto relativa a la protección de datos?", "expected": [{"regulation": "RGPD", "article": "35"}]}
+{"id": "m11", "question": "¿Qué usos de la IA en educación o empleo se consideran de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "III"}]}

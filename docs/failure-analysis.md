@@ -1,6 +1,7 @@
 # Análisis de fallos
 
-Casos observados en la fase 1. Se ampliará en la fase 3 con el conjunto de evaluación completo.
+Casos observados en la fase 1 (mediciones del 2026-11-29 y del 2026-11-30). Se ampliará en la
+fase 3 con el conjunto de evaluación completo.
 
 ## 1. m05: artículo equivocado por desajuste de vocabulario
 - Pregunta: «¿Qué multas pueden imponerse por incumplir las prácticas de IA prohibidas?»
@@ -9,18 +10,44 @@ Casos observados en la fase 1. Se ampliará en la fase 3 con el conjunto de eval
   con «sanciones», en los puestos 1, 2, 11 y 20.
 - Causa probable: el art. 99 se titula «Sanciones» y los arts. 100 y 101 «Multas...»;
   el modelo de embeddings sigue el vocabulario superficial.
-- Efecto: el LLM responde con seguridad con la cifra de otro artículo (1.500.000 EUR, art. 100).
+- Efecto: el LLM responde con seguridad con la cifra de otro artículo. La cifra equivocada es
+  la del art. 100.2 (hasta 1.500.000 EUR, multas a las instituciones, órganos y organismos de
+  la Unión). La correcta es la del art. 99.3: hasta 35.000.000 EUR o, si el infractor es una
+  empresa, hasta el 7 % de su volumen de negocios mundial.
+- Se repite igual tras indexar los anexos (2026-11-30).
 - A probar: reordenador, búsqueda híbrida (BM25), BGE-M3, más trozos recuperados.
 
 ## 2. Similitudes muy juntas
 En m05 todo el ranking va entre 0,84 y 0,89. El umbral de rechazo no se puede fijar a ojo:
 hay que calibrarlo con el conjunto de evaluación.
 
-## 3. Respuesta correcta en forma, pobre en contenido (m08, por confirmar)
-Cita el art. 37 pero no enumera cuándo es obligatorio designar un delegado de protección de datos.
+## 3. m08: respuesta incompleta (fallo de generación)
+Cita el art. 37 pero enumera dos de los tres casos del art. 37.1 (b y c) y omite el a)
+(el tratamiento lo lleva a cabo una autoridad u organismo público). El caso a) está en el
+primer trozo del artículo (`rgpd-art37-0`).
+- Resultado de `eval/probe.py`: los dos trozos del art. 37 están entre los 4 primeros
+  (parte 1 en el puesto 1, parte 0 en el 2), así que el modelo recibe el caso a). No es un
+  fallo de recuperación: el modelo de 3B omite un caso al resumir.
+- A probar: otro modelo, o pedirle que enumere todos los apartados del artículo.
 
 ## 4. Posible mezcla de artículos (m09, por confirmar)
 Atribuye al art. 7 un derecho («que se limiten los datos») que parece del art. 18.
+No se ha reproducido en la medición del 2026-11-30 (no aparece en los primeros 400 caracteres
+de la respuesta). Pendiente de revisar la respuesta completa.
 
 ## 5. Ruido entre reglamentos (m07, m10)
 Para preguntas de RGPD se recuperan también artículos del AI Act (36, 27).
+
+## 6. m03: condición mal copiada («o» en lugar de «y»)
+- Pregunta: «¿Cómo se clasifica un sistema de IA como de alto riesgo?»
+- El art. 6.1 exige que el sistema «reúna las dos condiciones» (a y b). La respuesta dice
+  «cumple con las condiciones de la letra a) o b)».
+- Causa probable: el modelo de 3B parafrasea mal una conjunción.
+- A probar: otro modelo, o pedirle que cite el texto literal en los requisitos legales.
+
+## 7. Ruido del Anexo III (m04)
+La pregunta sobre alfabetización en IA devuelve entre las fuentes el Anexo III y el art. 50,
+sin relación con el tema. Probablemente las listas largas del Anexo III, llenas de «sistemas
+de IA», puntúan alto con preguntas genéricas. No afectó a la respuesta, pero ocupa un hueco de
+los 4 trozos recuperados. A medir en la fase 3: con qué frecuencia aparecen anexos en preguntas
+que no los necesitan.
