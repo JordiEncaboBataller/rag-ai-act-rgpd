@@ -5,7 +5,5 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
-# Textos oficiales e índice: se regeneran con los scripts
-data/raw/*
+# El índice se regenera con: python -m ingest.build_index
 data/index/
-!data/raw/manifest.json

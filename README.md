@@ -3,7 +3,10 @@
 Asistente que responde preguntas sobre el Reglamento de IA (UE 2024/1689) y el RGPD (UE 2016/679),
 citando reglamento y artículo. Todo el stack es gratuito y local.
 
-> Estado: fase 1 (RAG básico). Las respuestas son informativas y no constituyen asesoramiento jurídico.
+Corpus: artículos y anexos de ambos reglamentos, en español, versión fijada en
+`data/raw/manifest.json`. No incluye los considerandos.
+
+> Estado: fase 1 completada (RAG básico). Medición base (2026-11-30): artículo correcto recuperado en 9/10 preguntas manuales y citado en 9/10; latencia media ≈21 s en CPU. Fallos conocidos en `docs/failure-analysis.md`. Las respuestas son informativas y no constituyen asesoramiento jurídico.
 
 ## Arranque
 
@@ -12,8 +15,9 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
 
-python -m ingest.download        # textos oficiales de EUR-Lex + manifiesto (versión y fecha)
-python -m ingest.build_index     # trocea por artículo, embeddings locales, índice FAISS
+python -m ingest.download        # los HTML ya están en data/raw (EUR-Lex bloquea las descargas
+                                 # por script); esto solo verifica y actualiza el manifiesto
+python -m ingest.build_index     # trocea por artículo y anexo, embeddings locales, índice FAISS
 
 ollama pull qwen2.5:3b           # LLM local
 uvicorn app.main:app --reload

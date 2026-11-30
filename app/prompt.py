@@ -6,8 +6,8 @@ SYSTEM_PROMPT = (
     "en un máximo de 5 frases o viñetas cortas, explicando el contenido y no solo "
     "remitiendo a un artículo. Termina SIEMPRE con una última línea que empiece por "
     "«Fuentes:» y copie, tal cual aparecen entre corchetes en el contexto, las etiquetas "
-    "de los artículos que has usado. Si el contexto no contiene la respuesta, responde "
-    "únicamente: No tengo información sobre eso."
+    "de los artículos o anexos que has usado. Si el contexto no contiene la respuesta, "
+    "responde únicamente: No tengo información sobre eso."
 )
 
 REMINDER = (
@@ -16,12 +16,18 @@ REMINDER = (
 )
 
 
+def label(chunk: dict) -> str:
+    """Etiqueta con la que se cita un trozo: «AI Act, Artículo 6» o «AI Act, Anexo III»."""
+    kind = "Anexo" if chunk.get("kind") == "anexo" else "Artículo"
+    return f"{chunk['regulation_name']}, {kind} {chunk['article']}"
+
+
 def build_context(hits: list[Hit]) -> str:
     blocks = []
     for h in hits:
         c = h.chunk
         title = f" ({c['article_title']})" if c["article_title"] else ""
-        blocks.append(f"[{c['regulation_name']}, Artículo {c['article']}]{title}\n{c['text']}")
+        blocks.append(f"[{label(c)}]{title}\n{c['text']}")
     return "\n\n".join(blocks)
 
 

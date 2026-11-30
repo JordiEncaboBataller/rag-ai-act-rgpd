@@ -7,11 +7,12 @@ class AskRequest(BaseModel):
 
 class Source(BaseModel):
     regulation: str
-    article: str
+    article: str  # número del artículo («6») o del anexo («III», si kind es «anexo»)
     title: str
     chapter: str
     score: float
     snippet: str
+    kind: str = "articulo"  # "articulo" | "anexo"
 
 
 class AskResponse(BaseModel):

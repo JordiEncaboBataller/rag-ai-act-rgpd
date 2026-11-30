@@ -25,7 +25,9 @@ def main() -> None:
         got = {(s["regulation"], s["article"]) for s in data["sources"]}
         want = {(e["regulation"], e["article"]) for e in row["expected"]}
         in_sources = want <= got
-        in_answer = all(re.search(rf"Art[ií]culo\s+{a}\b", data["answer"]) for _, a in want)
+        in_answer = all(
+            re.search(rf"(?:Art[ií]culo|Anexo)\s+{a}\b", data["answer"]) for _, a in want
+        )
         retrieved_ok += in_sources
         cited_ok += in_answer
         print(f"\n{row['id']} · {row['question']}")

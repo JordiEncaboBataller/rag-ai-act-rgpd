@@ -1,0 +1,24 @@
+{"id": "d01", "kind": "dentro", "question": "¿Qué es un modelo de IA de uso general?"}
+{"id": "d02", "kind": "dentro", "question": "¿Qué medidas de supervisión humana exigen los sistemas de IA de alto riesgo?"}
+{"id": "d03", "kind": "dentro", "question": "¿Qué derecho tiene el interesado a acceder a sus datos personales?"}
+{"id": "d04", "kind": "dentro", "question": "¿Cuál es la cuantía máxima de las multas por infringir el RGPD?"}
+{"id": "d05", "kind": "dentro", "question": "¿En qué consiste el derecho a la portabilidad de los datos?"}
+{"id": "d06", "kind": "dentro", "question": "¿En qué condiciones se pueden transferir datos personales a un tercer país?"}
+{"id": "d07", "kind": "dentro", "question": "¿Qué funciones tiene la Oficina de IA?"}
+{"id": "d08", "kind": "dentro", "question": "¿Cómo se registra un sistema de IA de alto riesgo en la base de datos de la UE?"}
+{"id": "d09", "kind": "dentro", "question": "¿Cuáles son los principios del tratamiento de datos personales?"}
+{"id": "d10", "kind": "dentro", "question": "¿Qué obligaciones tiene el responsable del tratamiento?"}
+{"id": "d11", "kind": "dentro", "question": "¿Qué requisitos debe cumplir el sistema de gestión de riesgos de un sistema de IA de alto riesgo?"}
+{"id": "d12", "kind": "dentro", "question": "¿Se aplica el Reglamento de IA a proveedores establecidos fuera de la Unión?"}
+{"id": "f01", "kind": "fuera_facil", "question": "¿Cuál es la receta de la tortilla de patatas?"}
+{"id": "f02", "kind": "fuera_facil", "question": "¿Quién ganó el Mundial de fútbol de 2010?"}
+{"id": "f03", "kind": "fuera_facil", "question": "¿Cómo se calcula la derivada de una función?"}
+{"id": "f04", "kind": "fuera_facil", "question": "¿Cuánto mide el monte Everest?"}
+{"id": "c01", "kind": "fuera_cercana", "question": "¿Qué dice la Ley Orgánica 3/2018 española sobre el consentimiento de los menores de edad?"}
+{"id": "c02", "kind": "fuera_cercana", "question": "¿Qué obligaciones de moderación de contenidos impone la Ley de Servicios Digitales?"}
+{"id": "c03", "kind": "fuera_cercana", "question": "¿Qué derechos reconoce la ley de privacidad de California (CCPA) a los consumidores?"}
+{"id": "c04", "kind": "fuera_cercana", "question": "¿A qué entidades se aplica la Directiva NIS2 de ciberseguridad?"}
+{"id": "c05", "kind": "fuera_cercana", "question": "¿Qué establece la orden ejecutiva de Estados Unidos sobre inteligencia artificial?"}
+{"id": "c06", "kind": "fuera_cercana", "question": "¿Qué pena prevé el Código Penal español por descubrir y revelar secretos?"}
+{"id": "c07", "kind": "fuera_cercana", "question": "¿Cómo se presenta la declaración de la renta en España?"}
+{"id": "c08", "kind": "fuera_cercana", "question": "¿Cuál es el plazo de prescripción de las deudas según el Código Civil?"}

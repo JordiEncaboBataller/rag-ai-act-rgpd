@@ -1,6 +1,9 @@
 """Lee los HTML, trocea y construye el índice FAISS con sus metadatos.
 
-Uso: python -m ingest.build_index [--only ai-act]
+Uso: python -m ingest.build_index [--only ai-act] [--no-strict]
+
+Por defecto falla (sin escribir el índice) si el recuento de artículos o anexos no coincide
+con el oficial: casi siempre significa que el parser ha dejado de entender el HTML.
 """
 
 import argparse
@@ -13,15 +16,34 @@ from app.config import settings
 from app.embeddings import Embedder
 from ingest.chunk import chunk_article
 from ingest.corpus import CORPUS, raw_filename
-from ingest.parse import parse_html
+from ingest.parse import Article, parse_html
+
+
+def count_problems(key: str, doc: dict, articles: list[Article]) -> list[str]:
+    """Compara lo extraído con el recuento oficial de artículos y anexos."""
+    found = {
+        "articulo": sum(a.kind == "articulo" for a in articles),
+        "anexo": sum(a.kind == "anexo" for a in articles),
+    }
+    expected = {"articulo": doc["expected_articles"], "anexo": doc.get("expected_annexes", 0)}
+    names = {"articulo": "artículos", "anexo": "anexos"}
+    return [
+        f"[{key}] {found[kind]} {names[kind]} extraídos, se esperaban {expected[kind]}"
+        for kind in expected
+        if found[kind] != expected[kind]
+    ]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", choices=list(CORPUS), help="indexar solo un reglamento")
+    parser.add_argument(
+        "--no-strict", action="store_true", help="continuar aunque el recuento no cuadre"
+    )
     args = parser.parse_args()
 
     chunks = []
+    problems: list[str] = []
     for key, doc in CORPUS.items():
         if args.only and key != args.only:
             continue
@@ -34,11 +56,17 @@ def main() -> None:
             pieces = chunk_article(article, settings.max_chunk_chars)
             chunks.extend(pieces)
             n_chunks += len(pieces)
-        flag = "" if len(articles) == doc["expected_articles"] else "  <-- REVISAR"
+        n_annexes = sum(a.kind == "anexo" for a in articles)
         print(
-            f"[{key}] {len(articles)} artículos (esperados {doc['expected_articles']}), "
-            f"{n_chunks} trozos{flag}"
+            f"[{key}] {len(articles) - n_annexes} artículos, {n_annexes} anexos, {n_chunks} trozos"
         )
+        problems.extend(count_problems(key, doc, articles))
+
+    if problems:
+        for problem in problems:
+            print(f"REVISAR {problem}")
+        if not args.no_strict:
+            raise SystemExit("Índice no guardado: el recuento no cuadra (--no-strict para forzar).")
 
     embedder = Embedder(settings.embedding_model)
     vectors = embedder.encode_passages([c.embed_text for c in chunks])

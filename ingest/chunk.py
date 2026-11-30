@@ -1,4 +1,4 @@
-"""Trocea por artículo y, si es largo, por apartados."""
+"""Trocea por artículo (o anexo) y, si es largo, por apartados."""
 
 import re
 from dataclasses import asdict, dataclass
@@ -19,11 +19,18 @@ class Chunk:
     chapter: str
     part: int
     text: str
+    kind: str = "articulo"  # "articulo" | "anexo"
+
+    @property
+    def label(self) -> str:
+        """Cómo se cita: «AI Act, Artículo 6» o «AI Act, Anexo III»."""
+        kind = "Anexo" if self.kind == "anexo" else "Artículo"
+        return f"{self.regulation_name}, {kind} {self.article}"
 
     @property
     def header(self) -> str:
         title = f" — {self.article_title}" if self.article_title else ""
-        return f"{self.regulation_name}, Artículo {self.article}{title}"
+        return f"{self.label}{title}"
 
     @property
     def embed_text(self) -> str:
@@ -56,6 +63,7 @@ def _split_long(paragraph: str, max_chars: int) -> list[str]:
 
 def chunk_article(article: Article, max_chars: int) -> list[Chunk]:
     name = CORPUS[article.regulation]["short"]
+    prefix = "anexo" if article.kind == "anexo" else "art"
     parts: list[str] = []
     buf = ""
     for paragraph in article.lines:
@@ -70,7 +78,7 @@ def chunk_article(article: Article, max_chars: int) -> list[Chunk]:
 
     return [
         Chunk(
-            id=f"{article.regulation}-art{article.number}-{i}",
+            id=f"{article.regulation}-{prefix}{article.number}-{i}",
             regulation=article.regulation,
             regulation_name=name,
             article=article.number,
@@ -78,6 +86,7 @@ def chunk_article(article: Article, max_chars: int) -> list[Chunk]:
             chapter=article.chapter,
             part=i,
             text=text,
+            kind=article.kind,
         )
         for i, text in enumerate(parts)
     ]

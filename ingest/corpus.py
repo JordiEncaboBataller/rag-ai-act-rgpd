@@ -6,12 +6,14 @@ CORPUS = {
         "short": "AI Act",
         "official": "Reglamento (UE) 2024/1689",
         "expected_articles": 113,
+        "expected_annexes": 13,
     },
     "rgpd": {
         "celex": "32016R0679",
         "short": "RGPD",
         "official": "Reglamento (UE) 2016/679",
         "expected_articles": 99,
+        "expected_annexes": 0,
     },
 }
 
