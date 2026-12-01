@@ -51,3 +51,19 @@ sin relación con el tema. Probablemente las listas largas del Anexo III, llenas
 de IA», puntúan alto con preguntas genéricas. No afectó a la respuesta, pero ocupa un hueco de
 los 4 trozos recuperados. A medir en la fase 3: con qué frecuencia aparecen anexos en preguntas
 que no los necesitan.
+
+## 8. m09: contenido de otro artículo atribuido al art. 7 (fase 2)
+La respuesta del 2026-12-01 incluye la edad mínima para consentir (16 años, reducible a 13),
+que corresponde al art. 8, pero la única cita es el art. 7. La validación solo comprueba que lo
+citado estaba entre lo recuperado, no que respalde cada frase. A medir en la fase 3 con la
+métrica de fidelidad.
+
+## 9. m03 y m05 se mantienen con validación (fase 2)
+m03 sigue diciendo «letra a) o b)» en lugar de «las dos condiciones». m05 cita el art. 100,
+que estaba recuperado, así que la validación no tiene nada que corregir: el fallo es de
+recuperación (ver el punto 1).
+
+## 10. Latencia dominada por el contexto (fase 2)
+Con qwen2.5:3b en CPU, ≈10 ms por token de entrada frente a ≈35 ms por token generado. Con
+1.000-2.000 tokens de contexto, procesarlo supone ≈80 % del tiempo. Variantes a medir: `TOP_K`
+más bajo y trozos más pequeños, comparando el efecto en la recuperación.

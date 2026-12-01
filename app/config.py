@@ -19,6 +19,9 @@ class Settings:
     llm_model: str = os.getenv("LLM_MODEL", "qwen2.5:3b")
     llm_timeout: float = float(os.getenv("LLM_TIMEOUT", "180"))
     max_answer_tokens: int = int(os.getenv("MAX_ANSWER_TOKENS", "400"))
+    llm_num_ctx: int = int(os.getenv("LLM_NUM_CTX", "4096"))
+    similarity_threshold: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.867"))
+    max_retries: int = int(os.getenv("MAX_RETRIES", "2"))
 
     @property
     def raw_dir(self) -> Path:

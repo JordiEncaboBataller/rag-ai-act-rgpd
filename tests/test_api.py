@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.config import settings
-from app.llm import LLMUnavailable
+from app.llm import LLMResult, LLMTimeout, LLMUnavailable
 from app.main import create_app
 from app.prompt import SYSTEM_PROMPT
 from app.retrieval import Hit
@@ -63,25 +63,52 @@ def llm_calls():
 def client(retriever, llm_calls):
     def fake_llm(messages, cfg):
         llm_calls.append(messages)
-        return "Respuesta de prueba.\nFuentes: [RGPD, Artículo 17]"
+        return LLMResult("Respuesta de prueba.\nFuentes: [RGPD, Artículo 17]", 50, 12)
 
     with TestClient(create_app(retriever=retriever, llm=fake_llm)) as c:
         yield c
 
 
-def test_ask_returns_answer_and_one_source_per_article(client):
+def test_ask_returns_answer_with_the_cited_source(client):
     r = client.post("/ask", json={"question": QUESTION})
     assert r.status_code == 200
     data = r.json()
-    assert data["answer"].startswith("Respuesta de prueba.")
+    assert data["answer"] == "Respuesta de prueba."
+    assert data["sufficient_context"] is True
     assert isinstance(data["latency_ms"], int)
-    # 4 trozos recuperados, pero el art. 17 aparece dos veces: 3 fuentes
+    assert (data["attempts"], data["generated_tokens"]) == (1, 12)
+    # Las fuentes son solo lo que cita la respuesta, con la mayor similitud de ese artículo
     assert [(s["regulation"], s["kind"], s["article"]) for s in data["sources"]] == [
+        ("RGPD", "articulo", "17")
+    ]
+    assert data["sources"][0]["score"] == 0.91
+
+
+def test_ask_also_reports_what_was_retrieved(client):
+    data = client.post("/ask", json={"question": QUESTION}).json()
+    # 4 trozos recuperados, pero el art. 17 aparece dos veces: 3 referencias
+    assert [(r["regulation"], r["kind"], r["article"]) for r in data["retrieved"]] == [
         ("RGPD", "articulo", "17"),
         ("AI Act", "articulo", "5"),
         ("AI Act", "anexo", "III"),
     ]
-    assert data["sources"][0]["score"] == 0.91  # se conserva la mayor similitud
+    assert data["top_score"] == 0.91
+
+
+def test_question_without_context_is_refused_without_calling_the_llm(llm_calls):
+    far = [Hit(chunk("rgpd", "RGPD", "5", "Principios", "Texto."), 0.75)]
+
+    def llm(messages, cfg):
+        llm_calls.append(messages)
+        return LLMResult("no debería llamarse")
+
+    with TestClient(create_app(retriever=FakeRetriever(far), llm=llm)) as c:
+        data = c.post("/ask", json={"question": "¿Cuál es la receta de la tortilla?"}).json()
+    assert llm_calls == []
+    assert data["sufficient_context"] is False
+    assert data["sources"] == []
+    assert data["answer"] == "No tengo información sobre eso."
+    assert data["attempts"] == 0
 
 
 def test_prompt_has_question_and_labelled_context(client, llm_calls):
@@ -107,6 +134,23 @@ def test_llm_down_returns_503(retriever):
         r = c.post("/ask", json={"question": QUESTION})
     assert r.status_code == 503
     assert "Ollama" in r.json()["detail"]
+
+
+def test_llm_timeout_returns_504(retriever):
+    def slow(messages, cfg):
+        raise LLMTimeout("tardó demasiado")
+
+    with TestClient(create_app(retriever=retriever, llm=slow)) as c:
+        assert c.post("/ask", json={"question": QUESTION}).status_code == 504
+
+
+def test_invalid_model_output_after_retries_returns_502(retriever):
+    with TestClient(
+        create_app(retriever=retriever, llm=lambda m, c: LLMResult("sin fuentes"))
+    ) as c:
+        r = c.post("/ask", json={"question": QUESTION})
+    assert r.status_code == 502
+    assert "Fuentes" in r.json()["detail"]
 
 
 @pytest.mark.parametrize("payload", [{"question": "ab"}, {"question": "x" * 1001}, {}])

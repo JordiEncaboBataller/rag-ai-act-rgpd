@@ -37,3 +37,17 @@ def build_messages(question: str, hits: list[Hit]) -> list[dict]:
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user},
     ]
+
+
+def retry_messages(base: list[dict], previous_output: str, error: str) -> list[dict]:
+    """Con temperatura 0, repetir el mismo prompt daría la misma salida: se explica el fallo."""
+    return [
+        *base,
+        {"role": "assistant", "content": previous_output},
+        {
+            "role": "user",
+            "content": (
+                f"Tu respuesta no es válida: {error}. Respóndela de nuevo con el mismo formato."
+            ),
+        },
+    ]

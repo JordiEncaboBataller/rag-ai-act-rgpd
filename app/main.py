@@ -1,16 +1,18 @@
-import time
+import logging
 from collections.abc import Callable
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 
 from app.config import Settings, settings
-from app.llm import LLMUnavailable, generate
-from app.prompt import build_messages
+from app.llm import LLMResult, LLMTimeout, LLMUnavailable, generate
 from app.retrieval import Retriever
-from app.schemas import AskRequest, AskResponse, Source
+from app.schemas import AskRequest, AskResponse
+from app.service import InvalidModelOutput, answer_question
 
-Generator = Callable[[list[dict], Settings], str]
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+Generator = Callable[[list[dict], Settings], LLMResult]
 
 
 def create_app(
@@ -36,33 +38,16 @@ def create_app(
 
     @app.post("/ask", response_model=AskResponse)
     def ask(req: AskRequest) -> AskResponse:
-        start = time.perf_counter()
-        hits = app.state.retriever.search(req.question, cfg.top_k)
         try:
-            answer = llm(build_messages(req.question, hits), cfg)
+            return answer_question(req.question, app.state.retriever, llm, cfg)
+        except LLMTimeout as exc:
+            raise HTTPException(status_code=504, detail=str(exc)) from exc
         except LLMUnavailable as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
-
-        sources: dict[tuple[str, str, str], Source] = {}
-        for h in hits:  # una fuente por artículo o anexo, la de mayor similitud
-            c = h.chunk
-            kind = c.get("kind", "articulo")
-            key = (c["regulation"], kind, c["article"])
-            if key not in sources:
-                sources[key] = Source(
-                    regulation=c["regulation_name"],
-                    article=c["article"],
-                    title=c["article_title"],
-                    chapter=c["chapter"],
-                    score=round(h.score, 4),
-                    snippet=c["text"][:300],
-                    kind=kind,
-                )
-        return AskResponse(
-            answer=answer,
-            sources=list(sources.values()),
-            latency_ms=int((time.perf_counter() - start) * 1000),
-        )
+        except InvalidModelOutput as exc:
+            raise HTTPException(
+                status_code=502, detail=f"El modelo no devolvió una respuesta válida: {exc}"
+            ) from exc
 
     return app
 

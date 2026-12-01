@@ -6,7 +6,7 @@ citando reglamento y artículo. Todo el stack es gratuito y local.
 Corpus: artículos y anexos de ambos reglamentos, en español, versión fijada en
 `data/raw/manifest.json`. No incluye los considerandos.
 
-> Estado: fase 1 completada (RAG básico). Medición base (2026-11-30): artículo o anexo correcto recuperado y citado en 10/11 preguntas manuales. Es una prueba de humo: «citado» solo comprueba el número, y revisando las respuestas a mano, 3 tienen errores de contenido (m03, m05, m08). Latencia media ≈22 s en CPU. Detalle en `docs/fase1-medicion-base.md` y fallos conocidos en `docs/failure-analysis.md`. Las respuestas son informativas y no constituyen asesoramiento jurídico.
+> Estado: fase 2 completada (rechazo por umbral, validación de citas, registro). Sobre 11 preguntas manuales: esperado recuperado y citado en 10/11, 0 rechazos por error, latencia media ≈22 s en CPU. Es una prueba de humo; detalle en docs/fase2-medicion.md y docs/failure-analysis.md.
 
 ## Arranque
 
@@ -21,7 +21,7 @@ python -m ingest.build_index     # trocea por artículo y anexo, embeddings loca
 
 ollama pull qwen2.5:3b           # LLM local
 uvicorn app.main:app --reload
-python eval/run_manual.py        # 10 preguntas de prueba contra la API
+python eval/run_manual.py        # 11 preguntas de prueba contra la API
 ```
 
 ## Estructura
