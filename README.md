@@ -60,9 +60,24 @@ produce una salida válida tras `MAX_RETRIES` reintentos.
 
 - `ingest/`: descarga, extracción por artículo, troceado e índice.
 - `app/`: API FastAPI, recuperación, prompt, cliente del LLM y lógica de `/ask` (`service.py`).
-- `eval/`: preguntas manuales y de calibración (germen del conjunto de evaluación de la fase 3).
+- `eval/`: conjunto de evaluación (`dataset.jsonl`), métricas de recuperación y rechazo (`retrieval_eval.py`) y scripts de medición manual.
 - `docs/`: mediciones por fase y análisis de fallos.
 - `tests/`: pytest, sin Ollama ni modelo de embeddings.
+
+## Evaluación
+
+`eval/dataset.jsonl` tiene dos particiones: `dev` (las preguntas con las que se ha desarrollado y
+calibrado el umbral) y `test` (preguntas nuevas, que no se usan para ajustar nada). Cada pregunta del
+corpus lleva los artículos esperados, verificados contra el texto oficial; las de fuera del corpus
+son fáciles (nada que ver) o cercanas (otra norma del mismo ámbito).
+
+```bash
+python eval/retrieval_eval.py    # hit@k, MRR, falsos rechazos y rechazos correctos; sin LLM
+```
+
+El mismo script corre en GitHub Actions (`.github/workflows/ci.yml`) y falla si las métricas bajan de
+los mínimos de `eval/thresholds.json`. La corrección de las respuestas (que necesita el LLM) se
+mide en local.
 
 ## Desarrollo
 

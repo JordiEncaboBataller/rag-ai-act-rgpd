@@ -7,3 +7,6 @@ __pycache__/
 *.egg-info/
 # El índice se regenera con: python -m ingest.build_index
 data/index/
+
+# Resultados de las mediciones locales (el CI los sube como artefacto)
+eval/results/
