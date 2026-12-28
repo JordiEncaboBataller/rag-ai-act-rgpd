@@ -6,15 +6,30 @@ citando reglamento y artículo. Todo el stack es gratuito y local.
 Corpus: artículos y anexos de ambos reglamentos, en español, versión fijada en
 `data/raw/manifest.json`. No incluye los considerandos.
 
-> Estado: fase 2 completada (rechazo por umbral, validación de citas, registro). Sobre 11 preguntas manuales: esperado recuperado y citado en 10/11, 0 rechazos por error, latencia media ≈22 s en CPU. Es una prueba de humo; detalle en docs/fase2-medicion.md y docs/failure-analysis.md.
+> Estado: fase 2 completada (rechazo por umbral, validación de citas, registro). Sobre 11 preguntas manuales: esperado recuperado y citado en 10/11, 0 rechazos por error, latencia media ≈22 s en CPU. Es una prueba de humo, no una evaluación; detalle en [docs/fase2-medicion.md](docs/fase2-medicion.md) y [docs/failure-analysis.md](docs/failure-analysis.md). Siguiente: conjunto de evaluación y CI (fase 3).
 
 ## Arranque
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+Copy-Item .env.example .env
+```
+
+Linux / macOS:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
+```
 
+Después, en cualquier sistema:
+
+```bash
 python -m ingest.download        # los HTML ya están en data/raw (EUR-Lex bloquea las descargas
                                  # por script); esto solo verifica y actualiza el manifiesto
 python -m ingest.build_index     # trocea por artículo y anexo, embeddings locales, índice FAISS
@@ -24,9 +39,38 @@ uvicorn app.main:app --reload
 python eval/run_manual.py        # 11 preguntas de prueba contra la API
 ```
 
+## API
+
+`POST /ask` con `{"question": "..."}` devuelve:
+
+| Campo | Significado |
+| --- | --- |
+| `answer` | Respuesta, o «No tengo información sobre eso.» si se rechaza |
+| `sufficient_context` | `false` si se rechazó (por debajo del umbral o porque el modelo lo decidió) |
+| `sources` | Solo lo que cita la respuesta, ya validado contra lo recuperado |
+| `retrieved` | Todo lo recuperado, con su similitud (sirve para medir la recuperación) |
+| `top_score` | Similitud del mejor trozo; si es menor que `SIMILARITY_THRESHOLD` no se llama al LLM |
+| `attempts` / `generated_tokens` | Llamadas al LLM (0 si se rechazó antes) y tokens generados |
+| `latency_ms` | Tiempo total |
+
+Errores: 503 si Ollama no está disponible, 504 si no responde a tiempo, 502 si el modelo no
+produce una salida válida tras `MAX_RETRIES` reintentos.
+
 ## Estructura
 
 - `ingest/`: descarga, extracción por artículo, troceado e índice.
-- `app/`: API FastAPI (`POST /ask`), recuperación, prompt y cliente del LLM.
-- `eval/`: preguntas manuales (germen del conjunto de evaluación de la fase 3).
-- `tests/`: pytest (`pytest` y `ruff check .`).
+- `app/`: API FastAPI, recuperación, prompt, cliente del LLM y lógica de `/ask` (`service.py`).
+- `eval/`: preguntas manuales y de calibración (germen del conjunto de evaluación de la fase 3).
+- `docs/`: mediciones por fase y análisis de fallos.
+- `tests/`: pytest, sin Ollama ni modelo de embeddings.
+
+## Desarrollo
+
+```bash
+pytest
+ruff check .
+ruff format --check .
+```
+
+Los valores por defecto de `app/config.py` y `.env.example` deben coincidir (hay un test que lo
+comprueba): `.env` no se versiona, y el CI y los despliegues usan los valores del código.
