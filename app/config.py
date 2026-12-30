@@ -20,7 +20,7 @@ class Settings:
     llm_timeout: float = float(os.getenv("LLM_TIMEOUT", "180"))
     max_answer_tokens: int = int(os.getenv("MAX_ANSWER_TOKENS", "250"))
     llm_num_ctx: int = int(os.getenv("LLM_NUM_CTX", "4096"))
-    similarity_threshold: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.867"))
+    similarity_threshold: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.860"))
     max_retries: int = int(os.getenv("MAX_RETRIES", "2"))
 
     @property

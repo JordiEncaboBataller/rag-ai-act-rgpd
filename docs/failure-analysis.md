@@ -67,3 +67,16 @@ recuperación (ver el punto 1).
 Con qwen2.5:3b en CPU, ≈10 ms por token de entrada frente a ≈35 ms por token generado. Con
 1.000-2.000 tokens de contexto, procesarlo supone ≈80 % del tiempo. Variantes a medir: `TOP_K`
 más bajo y trozos más pequeños, comparando el efecto en la recuperación.
+
+## 11. c01: atribución falsa de una ley que no está en el corpus (fase 3)
+Pregunta sobre la LO 3/2018 española. La respuesta dice «La Ley Orgánica 3/2018 establece...» con el
+contenido del art. 8 del RGPD, y cita solo ese artículo. Pasa el umbral (0,862) y la validación de
+citas. Ver docs/fase3-medicion.md.
+
+## 12. n08: contenido de otro reglamento en una respuesta del RGPD (fase 3)
+Dice que se puede reclamar ante «la autoridad de vigilancia del mercado» (AI Act) y cita el art. 80
+en lugar del 77. Es la mezcla de reglamentos de los puntos 4 y 5 con consecuencias en el contenido.
+
+## 13. n19: el art. 13 queda en el puesto 6 por ruido de anexos (fase 3)
+Delante del art. 13 salen trozos del Anexo VIII (mejor puntuación 0,920). Mismo patrón que m04 (punto 7):
+los anexos con listas largas puntúan alto con preguntas genéricas.

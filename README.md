@@ -6,7 +6,7 @@ citando reglamento y artículo. Todo el stack es gratuito y local.
 Corpus: artículos y anexos de ambos reglamentos, en español, versión fijada en
 `data/raw/manifest.json`. No incluye los considerandos.
 
-> Estado: fase 2 completada (rechazo por umbral, validación de citas, registro). Sobre 11 preguntas manuales: esperado recuperado y citado en 10/11, 0 rechazos por error, latencia media ≈22 s en CPU. Es una prueba de humo, no una evaluación; detalle en [docs/fase2-medicion.md](docs/fase2-medicion.md) y [docs/failure-analysis.md](docs/failure-analysis.md). Siguiente: conjunto de evaluación y CI (fase 3).
+> Estado: fases 1-3a completadas (corpus verificado, rechazo por umbral, validación de citas, conjunto de evaluación con CI). Sobre 30 preguntas nuevas que no se usaron para ajustar nada: el artículo esperado está entre los 4 recuperados en el 95 %, no se rechaza ninguna pregunta válida y se rechazan 10 de 10 de las de fuera del corpus (9 por el umbral y 1 por el modelo); en una revisión manual de 20 respuestas, 12 son correctas, 6 incompletas y 2 incorrectas. Detalle y fallos conocidos en [docs/fase3-medicion.md](docs/fase3-medicion.md).
 
 ## Arranque
 
@@ -76,8 +76,13 @@ python eval/retrieval_eval.py    # hit@k, MRR, falsos rechazos y rechazos correc
 ```
 
 El mismo script corre en GitHub Actions (`.github/workflows/ci.yml`) y falla si las métricas bajan de
-los mínimos de `eval/thresholds.json`. La corrección de las respuestas (que necesita el LLM) se
-mide en local.
+los mínimos de `eval/thresholds.json`. La parte que necesita el LLM se mide en local con la API en marcha:
+
+```bash
+python eval/run_e2e.py           # rechazo de punta a punta y citas; guarda las respuestas para revisarlas
+```
+
+Calibración del umbral y límites de la medición: [docs/fase3-calibracion.md](docs/fase3-calibracion.md).
 
 ## Desarrollo
 

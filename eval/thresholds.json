@@ -1,4 +1,4 @@
 {
-  "dev": {"min_hit_at_4": 0.6, "min_mrr": 0.4, "max_false_reject": 0.15, "min_reject_outside": 0.7},
-  "test": {"min_hit_at_4": 0.6, "min_mrr": 0.4, "max_false_reject": 0.15, "min_reject_outside": 0.7}
+  "dev": {"min_hit_at_4": 0.9, "min_mrr": 0.8, "max_false_reject": 0.07, "min_reject_outside": 0.8},
+  "test": {"min_hit_at_4": 0.85, "min_mrr": 0.75, "max_false_reject": 0.1, "min_reject_outside": 0.8}
 }

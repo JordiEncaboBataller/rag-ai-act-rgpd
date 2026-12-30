@@ -33,33 +33,63 @@
 {"id": "c06", "split": "dev", "kind": "fuera_cercana", "question": "¿Qué pena prevé el Código Penal español por descubrir y revelar secretos?", "expected": []}
 {"id": "c07", "split": "dev", "kind": "fuera_cercana", "question": "¿Cómo se presenta la declaración de la renta en España?", "expected": []}
 {"id": "c08", "split": "dev", "kind": "fuera_cercana", "question": "¿Cuál es el plazo de prescripción de las deudas según el Código Civil?", "expected": []}
-{"id": "t01", "split": "test", "kind": "dentro", "question": "¿Qué es el derecho de oposición y cuándo puede ejercerlo el interesado frente al marketing directo?", "expected": [{"regulation": "RGPD", "article": "21"}]}
-{"id": "t02", "split": "test", "kind": "dentro", "question": "¿Qué derecho tiene una persona a no ser objeto de decisiones basadas únicamente en un tratamiento automatizado?", "expected": [{"regulation": "RGPD", "article": "22"}]}
-{"id": "t03", "split": "test", "kind": "dentro", "question": "¿Qué información debe facilitarse al interesado cuando los datos personales se obtienen directamente de él?", "expected": [{"regulation": "RGPD", "article": "13"}]}
-{"id": "t04", "split": "test", "kind": "dentro", "question": "¿Qué obligaciones tiene un encargado del tratamiento?", "expected": [{"regulation": "RGPD", "article": "28"}]}
-{"id": "t05", "split": "test", "kind": "dentro", "question": "¿Qué datos debe incluir el registro de las actividades de tratamiento?", "expected": [{"regulation": "RGPD", "article": "30"}]}
-{"id": "t06", "split": "test", "kind": "dentro", "question": "¿Qué es la protección de datos desde el diseño y por defecto?", "expected": [{"regulation": "RGPD", "article": "25"}]}
-{"id": "t07", "split": "test", "kind": "dentro", "question": "¿En qué casos está prohibido tratar categorías especiales de datos personales, como los datos de salud?", "expected": [{"regulation": "RGPD", "article": "9"}]}
-{"id": "t08", "split": "test", "kind": "dentro", "question": "¿Cuándo hay que comunicar una violación de la seguridad de los datos a los propios interesados?", "expected": [{"regulation": "RGPD", "article": "34"}]}
-{"id": "t09", "split": "test", "kind": "dentro", "question": "¿Tiene derecho una persona a una indemnización por los daños causados por una infracción del RGPD?", "expected": [{"regulation": "RGPD", "article": "82"}]}
-{"id": "t10", "split": "test", "kind": "dentro", "question": "¿Qué son las normas corporativas vinculantes y quién las aprueba?", "expected": [{"regulation": "RGPD", "article": "47"}]}
-{"id": "t11", "split": "test", "kind": "dentro", "question": "¿Qué requisitos de gobernanza deben cumplir los datos de entrenamiento de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "10"}]}
-{"id": "t12", "split": "test", "kind": "dentro", "question": "¿Qué debe incluir la documentación técnica de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "11"}]}
-{"id": "t13", "split": "test", "kind": "dentro", "question": "¿Qué obligaciones tienen los proveedores de modelos de IA de uso general?", "expected": [{"regulation": "AI Act", "article": "53"}]}
-{"id": "t14", "split": "test", "kind": "dentro", "question": "¿Cuándo se considera que un modelo de IA de uso general tiene riesgo sistémico?", "expected": [{"regulation": "AI Act", "article": "51"}]}
-{"id": "t15", "split": "test", "kind": "dentro", "question": "¿Qué obligaciones tienen los responsables del despliegue de sistemas de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "26"}]}
-{"id": "t16", "split": "test", "kind": "dentro", "question": "¿En qué plazo deben notificarse los incidentes graves de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "73"}]}
-{"id": "t17", "split": "test", "kind": "dentro", "question": "¿Qué son los espacios controlados de pruebas para la IA?", "expected": [{"regulation": "AI Act", "article": "57"}]}
-{"id": "t18", "split": "test", "kind": "dentro", "question": "¿A partir de qué fecha es aplicable el Reglamento de IA?", "expected": [{"regulation": "AI Act", "article": "113"}]}
-{"id": "t19", "split": "test", "kind": "dentro", "question": "¿Qué derecho tienen las personas a que se les explique una decisión adoptada con ayuda de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "86"}]}
-{"id": "t20", "split": "test", "kind": "dentro", "question": "¿Qué sistemas de IA de identificación biométrica se consideran de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "III"}]}
-{"id": "tf01", "split": "test", "kind": "fuera_facil", "question": "¿Cuál es la capital de Australia?", "expected": []}
-{"id": "tf02", "split": "test", "kind": "fuera_facil", "question": "¿Cómo se prepara la masa de una pizza?", "expected": []}
-{"id": "tf03", "split": "test", "kind": "fuera_facil", "question": "¿Qué diferencia hay entre un virus y una bacteria?", "expected": []}
-{"id": "tf04", "split": "test", "kind": "fuera_facil", "question": "¿Cuántos jugadores de un equipo juegan a la vez en una cancha de baloncesto?", "expected": []}
-{"id": "tc01", "split": "test", "kind": "fuera_cercana", "question": "¿Qué es la Ley de Resiliencia Cibernética (Cyber Resilience Act) y a qué productos afecta?", "expected": []}
-{"id": "tc02", "split": "test", "kind": "fuera_cercana", "question": "¿Qué sanciones prevé la Ley Orgánica de Protección de Datos española para las infracciones muy graves?", "expected": []}
-{"id": "tc03", "split": "test", "kind": "fuera_cercana", "question": "¿Qué exige la norma ISO/IEC 42001 sobre sistemas de gestión de la inteligencia artificial?", "expected": []}
-{"id": "tc04", "split": "test", "kind": "fuera_cercana", "question": "¿Qué obligaciones impone el Reglamento de Datos (Data Act) a los fabricantes de dispositivos conectados?", "expected": []}
-{"id": "tc05", "split": "test", "kind": "fuera_cercana", "question": "¿Cómo regula China los servicios de inteligencia artificial generativa?", "expected": []}
-{"id": "tc06", "split": "test", "kind": "fuera_cercana", "question": "¿Qué obligaciones de ciberseguridad impone el Reglamento DORA a las entidades financieras?", "expected": []}
+{"id": "t01", "split": "dev", "kind": "dentro", "question": "¿Qué es el derecho de oposición y cuándo puede ejercerlo el interesado frente al marketing directo?", "expected": [{"regulation": "RGPD", "article": "21"}]}
+{"id": "t02", "split": "dev", "kind": "dentro", "question": "¿Qué derecho tiene una persona a no ser objeto de decisiones basadas únicamente en un tratamiento automatizado?", "expected": [{"regulation": "RGPD", "article": "22"}]}
+{"id": "t03", "split": "dev", "kind": "dentro", "question": "¿Qué información debe facilitarse al interesado cuando los datos personales se obtienen directamente de él?", "expected": [{"regulation": "RGPD", "article": "13"}]}
+{"id": "t04", "split": "dev", "kind": "dentro", "question": "¿Qué obligaciones tiene un encargado del tratamiento?", "expected": [{"regulation": "RGPD", "article": "28"}]}
+{"id": "t05", "split": "dev", "kind": "dentro", "question": "¿Qué datos debe incluir el registro de las actividades de tratamiento?", "expected": [{"regulation": "RGPD", "article": "30"}]}
+{"id": "t06", "split": "dev", "kind": "dentro", "question": "¿Qué es la protección de datos desde el diseño y por defecto?", "expected": [{"regulation": "RGPD", "article": "25"}]}
+{"id": "t07", "split": "dev", "kind": "dentro", "question": "¿En qué casos está prohibido tratar categorías especiales de datos personales, como los datos de salud?", "expected": [{"regulation": "RGPD", "article": "9"}]}
+{"id": "t08", "split": "dev", "kind": "dentro", "question": "¿Cuándo hay que comunicar una violación de la seguridad de los datos a los propios interesados?", "expected": [{"regulation": "RGPD", "article": "34"}]}
+{"id": "t09", "split": "dev", "kind": "dentro", "question": "¿Tiene derecho una persona a una indemnización por los daños causados por una infracción del RGPD?", "expected": [{"regulation": "RGPD", "article": "82"}]}
+{"id": "t10", "split": "dev", "kind": "dentro", "question": "¿Qué son las normas corporativas vinculantes y quién las aprueba?", "expected": [{"regulation": "RGPD", "article": "47"}]}
+{"id": "t11", "split": "dev", "kind": "dentro", "question": "¿Qué requisitos de gobernanza deben cumplir los datos de entrenamiento de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "10"}]}
+{"id": "t12", "split": "dev", "kind": "dentro", "question": "¿Qué debe incluir la documentación técnica de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "11"}]}
+{"id": "t13", "split": "dev", "kind": "dentro", "question": "¿Qué obligaciones tienen los proveedores de modelos de IA de uso general?", "expected": [{"regulation": "AI Act", "article": "53"}]}
+{"id": "t14", "split": "dev", "kind": "dentro", "question": "¿Cuándo se considera que un modelo de IA de uso general tiene riesgo sistémico?", "expected": [{"regulation": "AI Act", "article": "51"}]}
+{"id": "t15", "split": "dev", "kind": "dentro", "question": "¿Qué obligaciones tienen los responsables del despliegue de sistemas de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "26"}]}
+{"id": "t16", "split": "dev", "kind": "dentro", "question": "¿En qué plazo deben notificarse los incidentes graves de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "73"}]}
+{"id": "t17", "split": "dev", "kind": "dentro", "question": "¿Qué son los espacios controlados de pruebas para la IA?", "expected": [{"regulation": "AI Act", "article": "57"}]}
+{"id": "t18", "split": "dev", "kind": "dentro", "question": "¿A partir de qué fecha es aplicable el Reglamento de IA?", "expected": [{"regulation": "AI Act", "article": "113"}]}
+{"id": "t19", "split": "dev", "kind": "dentro", "question": "¿Qué derecho tienen las personas a que se les explique una decisión adoptada con ayuda de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "86"}]}
+{"id": "t20", "split": "dev", "kind": "dentro", "question": "¿Qué sistemas de IA de identificación biométrica se consideran de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "III"}]}
+{"id": "tf01", "split": "dev", "kind": "fuera_facil", "question": "¿Cuál es la capital de Australia?", "expected": []}
+{"id": "tf02", "split": "dev", "kind": "fuera_facil", "question": "¿Cómo se prepara la masa de una pizza?", "expected": []}
+{"id": "tf03", "split": "dev", "kind": "fuera_facil", "question": "¿Qué diferencia hay entre un virus y una bacteria?", "expected": []}
+{"id": "tf04", "split": "dev", "kind": "fuera_facil", "question": "¿Cuántos jugadores de un equipo juegan a la vez en una cancha de baloncesto?", "expected": []}
+{"id": "tc01", "split": "dev", "kind": "fuera_cercana", "question": "¿Qué es la Ley de Resiliencia Cibernética (Cyber Resilience Act) y a qué productos afecta?", "expected": []}
+{"id": "tc02", "split": "dev", "kind": "fuera_cercana", "question": "¿Qué sanciones prevé la Ley Orgánica de Protección de Datos española para las infracciones muy graves?", "expected": []}
+{"id": "tc03", "split": "dev", "kind": "fuera_cercana", "question": "¿Qué exige la norma ISO/IEC 42001 sobre sistemas de gestión de la inteligencia artificial?", "expected": []}
+{"id": "tc04", "split": "dev", "kind": "fuera_cercana", "question": "¿Qué obligaciones impone el Reglamento de Datos (Data Act) a los fabricantes de dispositivos conectados?", "expected": []}
+{"id": "tc05", "split": "dev", "kind": "fuera_cercana", "question": "¿Cómo regula China los servicios de inteligencia artificial generativa?", "expected": []}
+{"id": "tc06", "split": "dev", "kind": "fuera_cercana", "question": "¿Qué obligaciones de ciberseguridad impone el Reglamento DORA a las entidades financieras?", "expected": []}
+{"id": "n01", "split": "test", "kind": "dentro", "question": "¿Qué funciones tiene el delegado de protección de datos?", "expected": [{"regulation": "RGPD", "article": "39"}]}
+{"id": "n02", "split": "test", "kind": "dentro", "question": "¿Tiene el interesado derecho a que se rectifiquen sus datos personales si son inexactos?", "expected": [{"regulation": "RGPD", "article": "16"}]}
+{"id": "n03", "split": "test", "kind": "dentro", "question": "¿En qué casos puede el interesado pedir la limitación del tratamiento de sus datos?", "expected": [{"regulation": "RGPD", "article": "18"}]}
+{"id": "n04", "split": "test", "kind": "dentro", "question": "¿En qué supuestos es lícito el tratamiento de datos personales?", "expected": [{"regulation": "RGPD", "article": "6"}]}
+{"id": "n05", "split": "test", "kind": "dentro", "question": "¿Qué medidas de seguridad debe aplicar el responsable para proteger los datos personales?", "expected": [{"regulation": "RGPD", "article": "32"}]}
+{"id": "n06", "split": "test", "kind": "dentro", "question": "¿Qué información hay que dar al interesado cuando los datos no se han obtenido de él?", "expected": [{"regulation": "RGPD", "article": "14"}]}
+{"id": "n07", "split": "test", "kind": "dentro", "question": "¿Cuándo debe el responsable consultar a la autoridad de control antes de iniciar un tratamiento?", "expected": [{"regulation": "RGPD", "article": "36"}]}
+{"id": "n08", "split": "test", "kind": "dentro", "question": "¿Ante quién puede presentar una reclamación un interesado que considera que se han vulnerado sus derechos?", "expected": [{"regulation": "RGPD", "article": "77"}]}
+{"id": "n09", "split": "test", "kind": "dentro", "question": "¿Qué edad se exige a un menor para consentir por sí mismo el tratamiento de sus datos en servicios en línea?", "expected": [{"regulation": "RGPD", "article": "8"}]}
+{"id": "n10", "split": "test", "kind": "dentro", "question": "¿Qué son los códigos de conducta previstos en el RGPD y quién puede elaborarlos?", "expected": [{"regulation": "RGPD", "article": "40"}]}
+{"id": "n11", "split": "test", "kind": "dentro", "question": "¿Cuándo se considera que dos responsables son corresponsables del tratamiento?", "expected": [{"regulation": "RGPD", "article": "26"}]}
+{"id": "n12", "split": "test", "kind": "dentro", "question": "¿Qué exige el Reglamento de IA sobre la precisión, la solidez y la ciberseguridad de los sistemas de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "15"}]}
+{"id": "n13", "split": "test", "kind": "dentro", "question": "¿Qué debe incluir el sistema de gestión de la calidad de un proveedor de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "17"}]}
+{"id": "n14", "split": "test", "kind": "dentro", "question": "¿Qué es la evaluación de impacto sobre los derechos fundamentales y quién debe realizarla?", "expected": [{"regulation": "AI Act", "article": "27"}]}
+{"id": "n15", "split": "test", "kind": "dentro", "question": "¿Qué obligaciones tienen los importadores de sistemas de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "23"}]}
+{"id": "n16", "split": "test", "kind": "dentro", "question": "¿Qué multas pueden imponerse a los proveedores de modelos de IA de uso general?", "expected": [{"regulation": "AI Act", "article": "101"}]}
+{"id": "n17", "split": "test", "kind": "dentro", "question": "¿Qué es la vigilancia poscomercialización y quién debe llevarla a cabo?", "expected": [{"regulation": "AI Act", "article": "72"}]}
+{"id": "n18", "split": "test", "kind": "dentro", "question": "¿Qué sistemas de IA de alto riesgo deben permitir el registro automático de eventos?", "expected": [{"regulation": "AI Act", "article": "12"}]}
+{"id": "n19", "split": "test", "kind": "dentro", "question": "¿Qué información deben recibir los responsables del despliegue sobre el funcionamiento de un sistema de IA de alto riesgo?", "expected": [{"regulation": "AI Act", "article": "13"}]}
+{"id": "n20", "split": "test", "kind": "dentro", "question": "¿Qué información debe contener la declaración UE de conformidad de un sistema de IA?", "expected": [{"regulation": "AI Act", "article": "V"}]}
+{"id": "nf01", "split": "test", "kind": "fuera_facil", "question": "¿Cuál es el río más largo de Europa?", "expected": []}
+{"id": "nf02", "split": "test", "kind": "fuera_facil", "question": "¿Cómo se hace el nudo de una corbata?", "expected": []}
+{"id": "nf03", "split": "test", "kind": "fuera_facil", "question": "¿Quién escribió Don Quijote de la Mancha?", "expected": []}
+{"id": "nf04", "split": "test", "kind": "fuera_facil", "question": "¿Cuánto suman los ángulos interiores de un triángulo?", "expected": []}
+{"id": "nc01", "split": "test", "kind": "fuera_cercana", "question": "¿Qué obligaciones impone la Ley de Mercados Digitales a los guardianes de acceso?", "expected": []}
+{"id": "nc02", "split": "test", "kind": "fuera_cercana", "question": "¿Qué regula la Directiva ePrivacy sobre el envío de comunicaciones comerciales por correo electrónico?", "expected": []}
+{"id": "nc03", "split": "test", "kind": "fuera_cercana", "question": "¿Qué establece el Convenio 108+ del Consejo de Europa sobre protección de datos?", "expected": []}
+{"id": "nc04", "split": "test", "kind": "fuera_cercana", "question": "¿Qué es el Marco de Privacidad de Datos UE-EE. UU. y qué empresas pueden adherirse?", "expected": []}
+{"id": "nc05", "split": "test", "kind": "fuera_cercana", "question": "¿Qué exige la ley de inteligencia artificial de Colorado a quienes despliegan sistemas de alto riesgo?", "expected": []}
+{"id": "nc06", "split": "test", "kind": "fuera_cercana", "question": "¿Qué regula el Reglamento eIDAS 2 sobre la cartera europea de identidad digital?", "expected": []}
